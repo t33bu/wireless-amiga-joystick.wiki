@@ -10,6 +10,8 @@ Now, you only need to connect the controller connector (typically 9pin D-Sub) ou
 
 The selected components used in the prototypes below are based on whatever suitable components the local electronics store has at stock and whatever default values the datasheets suggest. Therefore the designs could be improved. 
 
+The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/home/). Sorry no Eagle files. 
+
 ## Receiver for Amiga 
 
 The files for this design can be found in this repository in the directory [https://github.com/t33bu/wireless-atari-joystick/tree/master/receiver](https://github.com/t33bu/wireless-atari-joystick/tree/master/receiver).
