@@ -12,7 +12,7 @@ The selected components used in the prototypes below are based on whatever suita
 
 The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/home/). Sorry no Eagle files. 
 
-## Receiver for Amiga 
+## Receiver for Amiga 500
 
 The files for this design can be found in this repository in the directory [https://github.com/t33bu/wireless-atari-joystick/tree/master/receiver](https://github.com/t33bu/wireless-atari-joystick/tree/master/receiver).
 
@@ -20,10 +20,14 @@ The Amiga 500 ports CN1 and CN2 provide the power needed for the receiver. The p
 
 ![Pin mappings](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/pin-mappings.png)
 
-The port CN voltage is 5V, therefore a 3.3V regulator is needed in the board for the radio and level converters, e.g. [BOB-12009](https://www.sparkfun.com/products/12009).
+The port CN voltage is 5V, therefore a 3.3V regulator is needed in the board for the radio and level converters, e.g. [BOB-12009](https://www.sparkfun.com/products/12009). BOB-12009 is based on simple transistors and does not require additional control lines that, for example, some ICs suitable as level converters in the 74 series require. 
 
 ![Receiver PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/receiver-pcb.png) 
 (Image created with [Fritzing](http://fritzing.org/home/))
+
+The receiver proto connected to Amiga 500. 
+
+![Amiga receiver](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/receiver_amiga.png)
 
 ## Analog DIY joystick
 
