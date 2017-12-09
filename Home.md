@@ -20,7 +20,7 @@ The Amiga 500 ports CN1 and CN2 provide the power needed for the receiver. The p
 
 ![Pin mappings](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/pin-mappings.png)
 
-The port CN voltage is 5V, therefore a 3.3V regulator is needed in the board for the radio and level converters, e.g. [BOB-12009](https://www.sparkfun.com/products/12009). BOB-12009 is based on simple transistors and does not require additional control lines that, for example, some ICs suitable as level converters in the 74 series require. 
+The port CN voltage is 5V, therefore a 3.3V regulator is needed in the board for the radio and level converters, e.g. [BOB-12009](https://www.sparkfun.com/products/12009). BOB-12009 is based on simple transistors and does not require additional control lines that, for example, some ICs in the 74-series suitable as level converters would require. 
 
 ![Receiver PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/receiver-pcb.png) 
 (Image created with [Fritzing](http://fritzing.org/home/))
