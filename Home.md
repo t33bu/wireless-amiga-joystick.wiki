@@ -1,4 +1,4 @@
-# Wireless Atari joysticks
+# Wireless Atari-type retro joysticks
 
 My article about how to make a wireless mouse/joystick for Amiga500 retro home computer is published in the [Skrolli](https://www.skrolli.fi/) magazine (Issue 4 / 2017). This page provides additional material of more or less successful designs of retro / DIY wireless controllers that I have created so far. The contents require some understanding of embedded systems and the C programming language. 
 
