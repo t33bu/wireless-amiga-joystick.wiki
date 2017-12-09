@@ -12,15 +12,35 @@ The selected components used in the prototypes below are based on whatever suita
 
 The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/home/). Sorry no Eagle files. 
 
+The XBee pinout is shown [here](http://www.electronicwings.com/public/images/user_images/images/Sensor%20%26%20Modules/XBee/XBee_PinOut.png) that is utilized throughout this document. 
+
+## Sender for Atari-type controller
+
+The files for this design can be found in this repository in the directory [https://github.com/t33bu/wireless-atari-joystick/tree/master/sender](https://github.com/t33bu/wireless-atari-joystick/tree/master/sender).
+
+The sender is built around the XBee radio and male DB9 connector that connects the joystick into the board. The pin mapping is shown below. 
+
+![Pin mapping](https://github.com/t33bu/wireless-atari-joystick/blob/master/sender/pin-mappings.png)
+
+In the PCB, two 4-channel level converters are utilized to connect the six lines, e.g. [BOB-12009](https://www.sparkfun.com/products/12009). BOB-12009 is based on simple transistors and does not require additional control lines that, for example, some ICs in the 74-series suitable as level converters would require. 
+
+DIY joysticks can use any voltage available, but retro joysticks utilize 5V voltage. XBee radio operates with 3.3V. Thus, the board uses 5V and 3.3V regulators assuming 9V battery as the power supply.
+
+![Sender PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/sender/sender-pcb.png)
+
+A sender device prototype is connected to retro Tac-2 joystick. 
+
+![TAC-2 proto](https://github.com/t33bu/wireless-atari-joystick/blob/master/sender/sender-tac-2.png)
+
 ## Receiver for Amiga 500
 
 The files for this design can be found in this repository in the directory [https://github.com/t33bu/wireless-atari-joystick/tree/master/receiver](https://github.com/t33bu/wireless-atari-joystick/tree/master/receiver).
 
-The Amiga 500 ports CN1 and CN2 provide the power needed for the receiver. The ports output maximum 50mA which is quite enough for the XBee radio using ~30mA for receiving. To connect the XBee output pins into the Amiga 500 controller ports (CN1 or CN2) the following pin mappings are used. Note that some Atari-type joysticks use slightly different pinout, e.g. pin 5 may be used for buttons. 
+The Amiga 500 ports CN1 and CN2 provide the power needed for the receiver. The ports output maximum 50mA which is quite enough for the XBee radio using ~30mA for receiving. A female DB9 connector connects the board to the port. The following pin mappings are used to connect the XBee output pins into the Amiga 500 controller ports (CN1 or CN2). Note that some Atari-type joysticks use slightly different pinout, e.g. pin 5 may be used for buttons.  
 
 ![Pin mappings](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/pin-mappings.png)
 
-The port CN voltage is 5V, therefore a 3.3V regulator is needed in the board for the radio and level converters, e.g. [BOB-12009](https://www.sparkfun.com/products/12009). BOB-12009 is based on simple transistors and does not require additional control lines that, for example, some ICs in the 74-series suitable as level converters would require. 
+The port CN voltage is 5V, therefore a 3.3V regulator is needed in the board for the radio and level converters.
 
 ![Receiver PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/receiver-pcb.png) 
 (Image created with [Fritzing](http://fritzing.org/home/))
@@ -42,7 +62,7 @@ Below is the schematics for a wireless analog joystick board that uses the ATtin
 ![PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/analog-diy/analog-diy-pcb.png)
 (Image created with [Fritzing](http://fritzing.org/home/))
 
-ATTiny841 pinout can be seen [here](https://github.com/SpenceKonde/ATTinyCore/blob/master/avr/extras/Pinout_x41.jpg) and XBee pinout [here](http://www.electronicwings.com/public/images/user_images/images/Sensor%20%26%20Modules/XBee/XBee_PinOut.png). To **connect the radio to the MCU**, following pins are connected. MCU pins PA5-PA2 provide the joystick position digital signal to the radio. The MCU ADC and radio require a reference voltage for sampling the inputs that is provided through pins AREF / VREF. Lastly, power and RESET pins are provided for the MCU and radio. MCU uses its internal clock (1MHz) for operation, thus no external clock is considered nor MCU fuses need to be modified.
+ATTiny841 pinout can be seen [here](https://github.com/SpenceKonde/ATTinyCore/blob/master/avr/extras/Pinout_x41.jpg). To **connect the radio to the MCU**, following pins are connected. MCU pins PA5-PA2 provide the joystick position digital signal to the radio. The MCU ADC and radio require a reference voltage for sampling the inputs that is provided through pins AREF / VREF. Lastly, power and RESET pins are provided for the MCU and radio. MCU uses its internal clock (1MHz) for operation, thus no external clock is considered nor MCU fuses need to be modified.
 
 To **connect an analog joystick**, such as common thumb joystick, to the board you need to connect 5 pins: VCC, ground, X-axis, Y-axis and button. The connector "joystick" connects the pins followingly: 
 * Button (the rightmost pin) directly to the radio input pin (DIO5) that is designated as the button pin
