@@ -4,7 +4,7 @@ My article about how to make a wireless mouse/joystick for Amiga500 retro home c
 
 The original idea was to demonstrate a _simple_ design for wireless controller, for example digital Atari type joystick, based on the [XBee](https://www.digi.com/xbee) wireless radios. XBee radios feature a set of I/O pins that can be programmed to automatically detect a change in the pin state (high / low) and transmit the state over to a receiver radio, that then copies the state to an corresponding output pin. That is called [Line passing](https://www.digi.com/resources/documentation/Digidocs/90001506/reference/r_io_line_passing.htm?TocPath=I%2FO%20support%7CI%2FO%20line%20passing%7C_____0) that is available only for XBee model S2C radios (AFAIK). 
 
-Now, you only need to connect the controller connector (typically 9pin D-Sub) output pins as inputs for a transmitter radio. In the receiving side, just connect the corresponding radio output pins into the Amiga500 joystick port. So, no microcontroller or any programming needed, just configure the radios to transmit I/O pin state changes over the network. Line passing with XBee radios has been used previously with DIY joysticks, but the Skrolli article shows how to make it work easily with existing Amiga 500 controllers, such as Tank mouse or TAC-2 joystick. 
+Now, you only need to connect the controller connector (typically 9pin D-Sub) output pins as inputs for a transmitter radio. In the receiving side, just connect the corresponding radio output pins into the Amiga500 joystick port. So, no microcontroller or any programming needed, just configure the radios to transmit I/O pin state changes over the network. Line passing with XBee radios has been used previously with DIY joysticks, but the Skrolli article shows how to make it work easily with existing Amiga 500 controllers, such as the tank mouse or TAC-2 joystick. 
 
 ### About the designs
 
@@ -12,7 +12,15 @@ The selected components used in the prototypes below are based on whatever suita
 
 ## Receiver for Amiga 
 
-To appear..
+The files for this design can be found in this repository in the directory [https://github.com/t33bu/wireless-atari-joystick/tree/master/receiver](https://github.com/t33bu/wireless-atari-joystick/tree/master/receiver).
+
+The Amiga 500 ports CN1 and CN2 provide the power needed for the receiver. The ports output maximum 50mA which is quite enough for the XBee radio using ~30mA for receiving. To connect the XBee output pins into the Amiga 500 controller ports (CN1 or CN2) the following pin mappings are used. Note that some Atari-type joysticks use slightly different pinout, e.g. pin 5 may be used for buttons. 
+
+![Pin mappings](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/pin-mappings.png)
+
+The port CN voltage is 5V, therefore a 3.3V regulator is needed in the board for the radio and level converters, e.g. [BOB-12009](https://www.sparkfun.com/products/12009).
+
+![Receiver PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/receiver-pcb.png)
 
 ## Analog DIY joystick
 
@@ -25,7 +33,7 @@ Now, along the x-axis the minimum voltage is at the maximum right position (for 
 Below is the schematics for a wireless analog joystick board that uses the ATtiny841 microcontroller to read the stick position and XBee radios to transmit the state changes. ATtiny841 was selected due to small size (as a SMD component) and having just enough I/O pins. 
 
 ![PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/analog-diy/analog-diy-pcb.png)
-(Images on this page created with [Fritzing](http://fritzing.org/home/))
+(Image created with [Fritzing](http://fritzing.org/home/))
 
 ATTiny841 pinout can be seen [here](https://github.com/SpenceKonde/ATTinyCore/blob/master/avr/extras/Pinout_x41.jpg) and XBee pinout [here](http://www.electronicwings.com/public/images/user_images/images/Sensor%20%26%20Modules/XBee/XBee_PinOut.png). To connect the radio to the MCU, following pins are connected. MCU pins PA5-PA2 provide the joystick position digital signal to the radio. The MCU ADC and radio require a reference voltage for sampling the inputs that is provided through pins AREF / VREF. Lastly, power and RESET pins are provided for the MCU and radio. MCU uses its internal clock (1MHz) for operation, thus no external clock is considered nor MCU fuses need to be modified.
 
