@@ -16,21 +16,21 @@ The generic XBee pinout,  that is utilized throughout this document, is shown [h
 
 The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/home/). 
 
-## Sender for Atari-type controller
+## Transmitter for Atari-type controller
 
-The files for this design can be found in this repository in the directory [sender](https://github.com/t33bu/wireless-atari-joystick/tree/master/sender).
+The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-atari-joystick/tree/master/transmitter).
 
-The sender basically connects joystick through male DB9 connector to the XBee radio. The pin mapping is shown below. 
+The transmitter basically connects joystick through male DB9 connector to the XBee radio. The pin mapping is shown below. 
 
-![Pin mapping](https://github.com/t33bu/wireless-atari-joystick/blob/master/sender/pin-mappings.png)
+![Pin mapping](https://github.com/t33bu/wireless-atari-joystick/blob/master/transmitter/pin-mappings.png)
  
 DIY joysticks can use any voltage available, but Amiga joysticks utilize 5V voltage. XBee radio operates with 3.3V. Therefore in the PCB, two 4-channel level converters are utilized to connect the six lines with different voltages of the radio and joystick. Now the board needs 5V and 3.3V regulators, assuming 9V battery as the power supply.
 
-![Sender PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/sender/sender-pcb-schema.png)
+![Sender PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-pcb-schema.png)
 
-A sender prototype is connected to retro Tac-2 joystick. 
+A transmitter prototype is connected to retro Tac-2 joystick. 
 
-![TAC-2 proto](https://github.com/t33bu/wireless-atari-joystick/blob/master/sender/sender-tac-2.png)
+![TAC-2 proto](https://github.com/t33bu/wireless-atari-joystick/blob/master/transmitter/transmitter-tac-2.png)
 
 ## Receiver for Amiga 500
 
