@@ -10,7 +10,7 @@ Now, you only need to connect the controller connector (typically 9pin D-Sub) ou
 
 The selected components used in the prototypes below are based on whatever suitable components the local electronics store has at stock and whatever default values the datasheets suggest. Therefore the designs could be improved. 
 
-The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/home/). Sorry no Eagle files. 
+The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/home/). 
 
 The XBee pinout is shown [here](http://www.electronicwings.com/public/images/user_images/images/Sensor%20%26%20Modules/XBee/XBee_PinOut.png) that is utilized throughout this document. 
 
@@ -53,9 +53,7 @@ The receiver proto connected to Amiga 500.
 
 The files for this design can be found in this repository in the directory [https://github.com/t33bu/wireless-atari-joystick/tree/master/analog-diy](analog-diy).
 
-The ATtiny841 microcontroller to extend the above idea for wireless analog DIY joysticks. Analog joysticks output the position of the stick with changing voltage along the x- and y-axes, from ground to VCC, which needs to be sampled to detect the stick position. In a way, the voltages give the coordinates of the stick position. The intergated AD converter simply translates the analog position changes into digital signals _up, down, left, right_. 
-
-Now, along the x-axis the minimum voltage is at the maximum right position (ground, for example) and maximum voltage (VCC) at the maximum left position. With 8-bit AD-converter you see the voltages as values between 0...255. The idle position of the joystick is somewhere in the middle  of the scale, e.g. around 128. The same goes with the y-axis. (Analog joysticks often contain potentiometers that can be used to modify the position voltages.) 
+The ATtiny841 microcontroller to extend the above idea for wireless analog DIY joysticks. Analog joysticks output the position of the stick with changing voltage along the x- and y-axes, from ground to VCC, which needs to be sampled to detect the stick position. In a way, the voltages give the coordinates of the stick position. The intergated AD converter simply translates the analog position changes into digital signals _up, down, left, right_. With 8-bit AD-converter you see the voltages in scale 0...255. The idle position of the joystick is somewhere in the middle  of the scale. The same goes with the y-axis. (Analog joysticks often contain potentiometers that can be used to modify the position voltages.) 
 
 Below is the schematics for a wireless analog joystick board that uses the ATtiny841 microcontroller to read the stick position and XBee radios to transmit the state changes. ATtiny841 was selected due to small size (as a SMD component) and having just enough I/O pins. 
 
