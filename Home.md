@@ -60,7 +60,7 @@ The ADC simply translates the voltages into numbers that are converted to digita
 
 Below are shown the schematics for a analog joystick board that uses the ATtiny841 MCU to read the stick position and convert the signals to digital representation. ATtiny841 was selected due to small size (as a SMD component) and for having just enough I/O pins. 
 
-![PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/analog-diy/analog-diy-pcb.png)
+![PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/analog-diy/analog-diy-pcb-schema.png)
 
 ATTiny841 pinout can be seen [here](https://github.com/SpenceKonde/ATTinyCore/blob/master/avr/extras/Pinout_x41.jpg). To **connect the radio to the MCU**, following pins are connected. MCU pins PA5-PA2 provide the joystick position digital signal to the radio. The MCU ADC and radio require a reference voltage for sampling the inputs that is provided through pins AREF (MCU) / VREF (XBee). Lastly, power and RESET pins are provided for the MCU and radio. MCU uses its internal clock (1MHz) for operation, thus no external clock is considered nor MCU fuses need to be modified.
 
