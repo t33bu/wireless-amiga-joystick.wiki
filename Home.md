@@ -26,7 +26,7 @@ The sender basically connects joystick through male DB9 connector to the XBee ra
  
 DIY joysticks can use any voltage available, but Amiga joysticks utilize 5V voltage. XBee radio operates with 3.3V. Therefore in the PCB, two 4-channel level converters are utilized to connect the six lines with different voltages of the radio and joystick. Now the board needs 5V and 3.3V regulators, assuming 9V battery as the power supply.
 
-![Sender PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/sender/sender-pcb.png)
+![Sender PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/sender/sender-pcb-schema.png)
 
 A sender prototype is connected to retro Tac-2 joystick. 
 
