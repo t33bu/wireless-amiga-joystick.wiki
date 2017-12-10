@@ -18,11 +18,11 @@ The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/h
 
 ## Transmitter for Atari-type controller
 
-The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-atari-joystick/tree/master/transmitter).
+The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-amiga-joystick/tree/master/transmitter).
 
 The transmitter basically connects joystick through male DB9 connector to the XBee radio. The pin mapping is shown below. 
 
-![Pin mapping](https://github.com/t33bu/wireless-atari-joystick/blob/master/transmitter/pin-mappings.png)
+![Pin mapping](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/pin-mappings.png)
  
 DIY joysticks can use any voltage available, but Amiga joysticks utilize 5V voltage. XBee radio operates with 3.3V. Therefore in the PCB, two 4-channel level converters are utilized to connect the six lines with different voltages of the radio and joystick. Now the board needs 5V and 3.3V regulators, assuming 9V battery as the power supply.
 
@@ -30,7 +30,7 @@ DIY joysticks can use any voltage available, but Amiga joysticks utilize 5V volt
 
 A transmitter prototype is connected to retro Tac-2 joystick. 
 
-![TAC-2 proto](https://github.com/t33bu/wireless-atari-joystick/blob/master/transmitter/transmitter-tac-2.png)
+![TAC-2 proto](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-tac-2.png)
 
 ## Receiver for Amiga 500
 
@@ -38,15 +38,15 @@ The files for this design can be found in the directory [receiver](https://githu
 
 The following pin mappings are used to connect the XBee output pins into the Amiga 500 controller ports (CN1 or CN2). Note that some other Atari-type joysticks use slightly different pinout, e.g. pin 5 may be used for buttons.
 
-![Pin mappings](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/pin-mappings.png)
+![Pin mappings](https://github.com/t33bu/wireless-amiga-joystick/blob/master/receiver/pin-mappings.png)
 
 Female DB9 connector connects the board to the Amiga ports, which also provide power for the board. Maximum output is 50mA, which is quite enough for the XBee radio that uses ~30mA for receiving. CN port voltage is 5V, therefore a 3.3V regulator is needed for the radio and the other side of BOB-12009 level converters.
 
-![Receiver PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/receiver-pcb-schema.png) 
+![Receiver PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/receiver/receiver-pcb-schema.png) 
 
 A receiver proto connected to Amiga 500. 
 
-![Amiga receiver](https://github.com/t33bu/wireless-atari-joystick/blob/master/receiver/receiver_proto.png)
+![Amiga receiver](https://github.com/t33bu/wireless-amiga-joystick/blob/master/receiver/receiver_proto.png)
 
 ## Analog DIY joystick
 
@@ -60,7 +60,7 @@ The ADC simply translates the voltages into numbers that are converted to digita
 
 Below are shown the schematics for a analog joystick board that uses the ATtiny841 MCU to read the stick position and convert the signals to digital representation. ATtiny841 was selected due to small size (as a SMD component) and for having just enough I/O pins. 
 
-![PCB](https://github.com/t33bu/wireless-atari-joystick/blob/master/analog-diy/analog-diy-pcb.png)
+![PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/analog-diy/analog-diy-pcb.png)
 
 ATTiny841 pinout can be seen [here](https://github.com/SpenceKonde/ATTinyCore/blob/master/avr/extras/Pinout_x41.jpg). To **connect the radio to the MCU**, following pins are connected. MCU pins PA5-PA2 provide the joystick position digital signal to the radio. The MCU ADC and radio require a reference voltage for sampling the inputs that is provided through pins AREF (MCU) / VREF (XBee). Lastly, power and RESET pins are provided for the MCU and radio. MCU uses its internal clock (1MHz) for operation, thus no external clock is considered nor MCU fuses need to be modified.
 
@@ -73,4 +73,4 @@ The connector in the lower right corner it the **power supply and programming in
 
 The images below show a working prototype. (Yes, it's rather ugly but actually fits well in my  hand..) Thumb joystick is connected through an off-the-shelf breakout board. In this prototype, power is provided by a button cell (CR2032), shown on the left side of the box. This solution could be better as this battery has only a small capacity, around 200mAh, and the battery can't be changed without opening the box. 
 
-![Analog DIY prototypes](https://github.com/t33bu/wireless-atari-joystick/blob/master/analog-diy/analog-diy-proto.png)
+![Analog DIY prototypes](https://github.com/t33bu/wireless-amiga-joystick/blob/master/analog-diy/analog-diy-proto.png)
