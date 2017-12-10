@@ -20,7 +20,7 @@ The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/h
 
 The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-amiga-joystick/tree/master/transmitter).
 
-The transmitter basically connects joystick through male DB9 connector to the XBee radio. The pin mapping is shown below. 
+The transmitter basically connects a controller (mouse / joystick) through male DB9 connector to the XBee radio. The pin mapping is shown below. 
 
 ![Pin mapping](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/pin-mappings.png)
  
@@ -28,7 +28,7 @@ DIY joysticks can use any voltage available, but Amiga joysticks utilize 5V volt
 
 ![Sender PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-pcb-schema.png)
 
-A transmitter prototype is connected to retro Tac-2 joystick. 
+A transmitter prototype is connected to retro Tac-2 joystick. A power switch is of course needed..
 
 ![TAC-2 proto](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-tac-2.png)
 
