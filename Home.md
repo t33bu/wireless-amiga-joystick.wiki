@@ -65,8 +65,8 @@ Below are shown the schematics for a analog joystick board that uses the ATtiny8
 ATTiny841 pinout can be seen [here](https://github.com/SpenceKonde/ATTinyCore/blob/master/avr/extras/Pinout_x41.jpg). To **connect the radio to the MCU**, following pins are connected. MCU pins PA5-PA2 provide the joystick position digital signal to the radio. The MCU ADC and radio require a reference voltage for sampling the inputs that is provided through pins AREF (MCU) / VREF (XBee). Lastly, power and RESET pins are provided for the MCU and radio. MCU uses its internal clock (1MHz) for operation, thus no external clock is considered nor MCU fuses need to be modified.
 
 To **connect an analog joystick**, such as common thumb joystick, to the board you need to connect 5 pins: VCC, ground, X-axis, Y-axis and button. The connector "joystick" connects the pins followingly: 
-* Button (the rightmost pin) directly to the radio input pin (DIO5) that is designated as the button pin
-* Next two pins from the right are the position pins that are connected to the MCU I/O pins (PA6 and PB2, aka ADC channels 6 and 8)
+* Button (the upmost pin) directly to the radio input pin (DIO5) that is designated as the button pin
+* Next two pins are the position pins that are connected to the MCU I/O pins (PA6 and PB2, aka ADC channels 6 and 8)
 * Rest two pins provide VCC and ground for the joystick
 
 The connector in the lower right corner it the **power supply and programming interface** for the MCU (to give a possibility for future improvements). This connector reuses some of the radio and MCU I/O pins for programming through MOSI (PA6), MISO (PA5 / DIO1), SCK (PA4 / DIO2) and RESET pins. Also it provides serial output through pin TXD0 for debugging purposes.
