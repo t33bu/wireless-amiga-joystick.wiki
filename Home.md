@@ -14,6 +14,8 @@ Concerning the used level converters (5V <-> 3.3V) a simple transistor based [BO
 
 The generic XBee pinout,  that is utilized throughout this document, is shown [here](http://www.electronicwings.com/public/images/user_images/images/Sensor%20%26%20Modules/XBee/XBee_PinOut.png). 
 
+The DB9 joystick connector pinout varies slightly between retro computers. For example the pin 5, unused with Amiga, is used as a button with Atari ST computers. 
+
 The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/home/). 
 
 ## Transmitter for Atari-type controller
