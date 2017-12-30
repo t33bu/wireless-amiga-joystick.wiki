@@ -1,3 +1,5 @@
+# Wireless Atari type joysticks for retro computers
+
 My article about how to make a wireless mouse/joystick for Amiga500 retro computer is published in [Skrolli](https://www.skrolli.fi/) magazine (Issue 4 / 2017). This page provides additional material of more or less successful designs of retro / DIY wireless controllers that I have created so far. The contents require some understanding of basic electronics, embedded systems and the C programming language. 
 
 The original idea was to demonstrate a _simple_ design for wireless controller, for example digital Atari type joystick, based on the [XBee](https://www.digi.com/xbee) wireless radios. XBee radios feature a set of I/O pins that can be programmed to automatically detect a change in the pin state (i.e. high / low) and transmit the state over the network to a receiver radio, that then copies the state to an corresponding output pin. This is called [Line passing](https://www.digi.com/resources/documentation/Digidocs/90001506/reference/r_io_line_passing.htm?TocPath=I%2FO%20support%7CI%2FO%20line%20passing%7C_____0) that is available only for XBee model S2C radios (AFAIK). 
