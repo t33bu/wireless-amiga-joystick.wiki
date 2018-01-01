@@ -92,7 +92,7 @@ The images below show a working prototype. (Yes, it's rather ugly but actually f
 
 ##  Testing
 
-The prototypes were tested indoors at a distance of 5 meters. The image shows an oscilloscope capture with Tac-2 joystick. Signal A1 is from the transmitter side and signal A2 at the receiver side. Basically with joystick there is no lag, only a delay of couple of milliseconds.
+The prototypes were tested indoors at a distance of ~5 meters. The image shows an oscilloscope capture with Tac-2 joystick. Signal A1 is from the transmitter side and signal A2 at the receiver side. Basically with joystick there is no lag, only a delay of couple of milliseconds.
 
 ![Test data](https://github.com/t33bu/wireless-amiga-joystick/blob/master/testing/tac-2_testing.png)
 
