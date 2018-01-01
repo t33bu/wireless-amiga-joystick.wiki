@@ -18,6 +18,8 @@ The generic XBee pinout,  that is utilized throughout this document, is shown [h
 
 The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/home/). 
 
+***
+
 ## Transmitter for Amiga controllers
 
 The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-amiga-joystick/tree/master/transmitter). 
@@ -26,15 +28,17 @@ The transmitter basically connects a controller (mouse / joystick) through male 
 
 ![Pin mapping](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/pin-mappings.png)
  
-Amiga joysticks utilize 5V voltage, when DIY joysticks can use any voltage available. The XBee radio operates with 3.3V. Therefore, two 4-channel level converters are utilized in the PCB to connect the six lines with different voltages of the radio and joystick. For this the board needs 5V and 3.3V regulators when assuming 9V battery as the power supply. A power switch is of course useful..
+Amiga joysticks utilize 5V voltage, when DIY joysticks can use any voltage available. The XBee radio operates with 3.3V. Therefore, two 4-channel level converters are utilized in the PCB to connect the six lines with different voltages of the radio and joystick. For this the board needs 5V and 3.3V regulators when assuming 9V battery as the power supply. 
 
 ![Sender PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-pcb-schema.png)
 
-A transmitter prototype is connected to retro Tac-2 joystick. 
+A transmitter prototype is connected to retro Tac-2 joystick. In a battery operated device, a power switch is of course useful..
 
 ![TAC-2 proto](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-tac-2.png)
 
-## Receiver for Amiga 500
+***
+
+## Receiver for Amiga 
 
 The files for this design can be found in the directory [receiver](https://github.com/t33bu/wireless-amiga-joystick/tree/master/receiver).
 
@@ -50,28 +54,32 @@ A receiver proto connected to Amiga 500.
 
 ![Amiga receiver](https://github.com/t33bu/wireless-amiga-joystick/blob/master/receiver/receiver_proto.png)
 
+
+***
+
 ## Analog DIY joystick
 
 The files for this design can be found in the directory [analog-diy](https://github.com/t33bu/wireless-amiga-joystick/tree/master/analog-diy).
 
-Ok.. why stop with digital joysticks? Using a microcontroller (MCU) enables to use analog DIY joysticks with the good old Amiga 500 and provides a platform for additional features. More of that later..
+Ok.. so why stop with digital joysticks? Using a microcontroller (MCU) enables to use analog DIY joysticks with the good old Amiga 500 and provides a platform for additional features. More of that later..
 
-This design uses ATtiny841 microcontroller to read the analog joystick inputs. Analog joysticks output the position of the stick with changing voltage along the x- and y-axes, from ground to VCC, which needs to be sampled by AD converter (ADC) to detect the stick position. In a way, the voltages give the coordinates of the position. 
+Analog joysticks output the angle of the stick with changing voltage along the x- and y-axes. For example, the maximum left angle corresponds to VCC and maximum right angle corresponds to ground. Often, analog joysticks contain potentiometers that can be used to modify the voltages, i.e. modify the joystick sensitivity. The job of the MCU is to sample the voltages of the x- and y-axis with AD converter (ADC) and convert the numbers representing voltages into digital signals _up, down, left, right_. Now, two ADC channels are needed, one for each axis. 
 
-The ADC simply translates the voltages into numbers that are converted to digital signals _up, down, left, right_. With 8-bit ADC (used in the design) you see the voltages vary between the scale 0...255. Now, the idle position of the joystick is somewhere in the middle of the scale. The same goes with the y-axis. (Analog joysticks often contain potentiometers that can be used to modify the position voltages.) 
-
-Below are shown the schematics for a analog joystick board that uses the ATtiny841 MCU to read the stick position and convert the signals to digital representation. ATtiny841 was selected due to small size (as a SMD component) and for having just enough I/O pins. 
+This design is based on ATtiny841 MCU, due to small size (as a SMD component) and for having just enough I/O pins. ATTiny841 has integrated 10-bit ADC, but for simplicity 8-bit scale is used for the voltage representation. Below are shown the schematics for a analog joystick board that uses the ATtiny841. 
 
 ![PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/analog-diy/analog-diy-pcb-schema.png)
 
-ATTiny841 pinout can be seen [here](https://github.com/SpenceKonde/ATTinyCore/blob/master/avr/extras/Pinout_x41.jpg). To **connect the radio to the MCU**, following pins are connected. MCU pins PA5-PA2 provide the joystick position digital signal to the radio. The MCU ADC and radio require a reference voltage for sampling the inputs that is provided through pins AREF (MCU) / VREF (XBee). Lastly, power and RESET pins are provided for the MCU and radio. MCU uses its internal clock (1MHz) for operation, thus no external clock is considered nor MCU fuses need to be modified.
+ATTiny841 pinout can be seen [here](https://github.com/SpenceKonde/ATTinyCore/blob/master/avr/extras/Pinout_x41.jpg). MCU uses its internal clock (1MHz) for operation, thus no external clock is considered nor MCU fuses need to be modified. To **connect the radio to the MCU**, following pins are connected. 
+* Lines PA5-PA2 (pins 8-11) provide the joystick position digital signal to the radio.
+* ADC and XBee radio require a reference voltage for sampling the inputs that is provided through pins AREF (MCU pin 13) / VREF (XBee pin 14). 
+* Power and RESET pins are provided for the MCU (1 and 4) and radio (pin 1). 
 
 To **connect an analog joystick**, such as common thumb joystick, to the board you need to connect 5 pins: VCC, ground, X-axis, Y-axis and button. The connector "joystick" connects the pins followingly: 
-* Button (the upmost pin) directly to the radio input pin (DIO5) that is designated as the button pin
-* Next two pins are the position pins that are connected to the MCU I/O pins (PA6 and PB2, aka ADC channels 6 and 8)
+* Button (the upmost pin) directly to the radio input pin (DIO5) that is designated as the button 1 pin for the joystick. 
+* Next two pins are the position pins that are connected to the MCU I/O lines PA6 and PB2 (pins 5 and 7). the ADC channels are now 6 for y-axis and 8 for x-axis.
 * Rest two pins provide VCC and ground for the joystick
 
-The connector in the bottom is the **power supply and programming interface** for the MCU (to give a possibility for future improvements). This connector reuses some of the radio and MCU I/O pins for programming through MOSI (PA6), MISO (PA5 / DIO1), SCK (PA4 / DIO2) and RESET pins. Also it provides serial output through pin TXD0 for debugging purposes.
+The connector in the bottom is the **power supply and programming interface** for the MCU (to give a possibility for future improvements). This connector reuses some of the radio and MCU I/O pins for programming through MOSI (PA6), MISO (PA5 / DIO1), SCK (PA4 / DIO2) and RESET pins. Also it provides serial output through line TXD0 (pin 12) for debugging purposes.
 
 The images below show a working prototype. (Yes, it's rather ugly but actually fits well in my  hand..) Thumb joystick is connected through an off-the-shelf breakout board. In this prototype, power is provided by a button cell (CR2032), shown on the left side of the box. This solution could be better as this battery has only a small capacity, around 200mAh, and the battery can't be changed without opening the box. 
 
