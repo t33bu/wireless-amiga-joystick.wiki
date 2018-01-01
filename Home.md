@@ -4,7 +4,9 @@ My article about how to make a wireless mouse/joystick for Amiga500 retro comput
 
 The original idea was to demonstrate a _simple_ design for wireless controller, for example digital Atari type joystick, based on the [XBee](https://www.digi.com/xbee) wireless radios. XBee radios feature a set of I/O pins that can be programmed to automatically detect a change in the pin state (i.e. high / low) and transmit the state over the network to a receiver radio, that then copies the state to an corresponding output pin. This is called [Line passing](https://www.digi.com/resources/documentation/Digidocs/90001506/reference/r_io_line_passing.htm?TocPath=I%2FO%20support%7CI%2FO%20line%20passing%7C_____0) that is available only for XBee model S2C radios (AFAIK). 
 
-Now, it is only needed to connect the joystick connector (typically 9pin D-Sub) output pins as inputs for a transmitter radio. In the receiving side, just connect the corresponding radio output pins into the Amiga500 joystick port. So, this design is rather simple as no programming or microcontroller needed, just create the PCBs and [configure the radios](http://www.digi.com/blog/wp-content/uploads/2015/08/Screen-Shot-2015-08-21-at-9.29.24-AM.png) for line passing. Line passing with XBee radios has been used previously with DIY joysticks, but the magazine article shows how to use this feature easily with existing Amiga 500 (tank) mouses or retro joysticks, such as beloved TAC-2. (Please note, as discussed in the article, that the idea does not work very well with mouses due to required pin sampling rate but with joysticks the idea is more useful.)
+Now, it is only needed to connect the joystick connector (typically 9pin D-Sub) output pins as inputs for a transmitter radio. In the receiving side, just connect the corresponding radio output pins into the Amiga500 joystick port. So, this design is rather simple as no programming or microcontroller needed, just create the PCBs and [configure the radios](http://www.digi.com/blog/wp-content/uploads/2015/08/Screen-Shot-2015-08-21-at-9.29.24-AM.png) for line passing. Line passing with XBee radios has been used previously with DIY joysticks, but the magazine article shows how to use this feature easily with existing Amiga 500 (tank) mouses or retro joysticks, such as beloved TAC-2. 
+
+Please note, as discussed in the Skrolli article, that the design does not work very well with mouses due to required I/O pin sampling rate, but with joysticks the design works well. See test data at the bottom of this page. For smooth movement of Amiga mouses, sampling rate above 300Hz is required of which the XBee radios seem to be uncapable of. 
 
 ### About the designs
 
@@ -24,7 +26,7 @@ The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/h
 
 The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-amiga-joystick/tree/master/transmitter). 
 
-The transmitter basically connects a controller (mouse / joystick) through male DB9 connector to the XBee radio. One pin mapping for Amiga computers is shown below, but the joystick lines can be generally connected to any XBee I/O pins. The joystick pinout may be slightly different for different retro computers.  
+The transmitter basically connects a joystick through male DB9 connector to the XBee radio. One pin mapping for Amiga computers is shown below, but the joystick lines can be generally connected to any XBee I/O pins. The joystick pinout may be slightly different for different retro computers.  
 
 ![Pin mapping](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/pin-mappings.png)
  
@@ -84,3 +86,14 @@ The connector in the bottom is the **power supply and programming interface** fo
 The images below show a working prototype. (Yes, it's rather ugly but actually fits well in my  hand..) Thumb joystick is connected through an off-the-shelf breakout board. In this prototype, power is provided by a button cell (CR2032), shown on the left side of the box. This solution could be better as this battery has only a small capacity, around 200mAh, and the battery can't be changed without opening the box. 
 
 ![Analog DIY prototypes](https://github.com/t33bu/wireless-amiga-joystick/blob/master/analog-diy/analog-diy-proto.png)
+
+
+***
+
+##  Testing
+
+The prototypes were tested indoors at a distance of 5 meters. The image shows an oscilloscope capture with Tac-2 joystick. Signal A1 is from the transmitter side and signal A2 at the receiver side. Basically with joystick there is no lag, only a delay of couple of milliseconds.
+
+![Test data](https://github.com/t33bu/wireless-amiga-joystick/blob/master/testing/tac-2_testing.png)
+
+Of course, the low-power wireless communications in the ISM band (2.4GHz) are not perfect in the real world and suffer from interference and obstacles such as walls inside buildings. Anyway, Digi promises over a kilometer line-of-sight range for XBee S2C radios.. ;-)
