@@ -8,29 +8,29 @@ Now, it is only needed to connect the joystick connector (typically 9pin D-Sub) 
 
 ### About the designs
 
-The selected components used in the prototypes below are based on whatever suitable components the local electronics store has at stock and whatever default values the datasheets suggest. Therefore the designs could be improved. 
+The selected components used in the prototypes below are based on whatever suitable components the local electronics store has at stock and whatever default values the datasheets suggest. Thus the designs could be improved. 
+
+The DB9 joystick connector pinout varies slightly between retro computers. For example the pin 5, unused with Amiga, is used as a button with Atari ST computers. 
 
 Concerning the used level converters (5V <-> 3.3V) a simple transistor based [BOB-12009](https://www.sparkfun.com/products/12009) was selected that uses very little amount of power.  Of course, some other ICs for example in the 74-series are suitable as level converters, but require additional control lines and consume significantly more power (e.g. around 20mA). 
 
 The generic XBee pinout,  that is utilized throughout this document, is shown [here](http://www.electronicwings.com/public/images/user_images/images/Sensor%20%26%20Modules/XBee/XBee_PinOut.png). 
 
-The DB9 joystick connector pinout varies slightly between retro computers. For example the pin 5, unused with Amiga, is used as a button with Atari ST computers. 
-
 The PCB schematics and layouts are created with [Fritzing](http://fritzing.org/home/). 
 
-## Transmitter for Atari-type controller
+## Transmitter for Amiga controllers
 
-The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-amiga-joystick/tree/master/transmitter).
+The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-amiga-joystick/tree/master/transmitter). 
 
-The transmitter basically connects a controller (mouse / joystick) through male DB9 connector to the XBee radio. The pin mapping is shown below. 
+The transmitter basically connects a controller (mouse / joystick) through male DB9 connector to the XBee radio. One pin mapping for Amiga computers is shown below, but the joystick lines can be generally connected to any XBee I/O pins. The joystick pinout may be slightly different for different retro computers.  
 
 ![Pin mapping](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/pin-mappings.png)
  
-DIY joysticks can use any voltage available, but Amiga joysticks utilize 5V voltage. XBee radio operates with 3.3V. Therefore in the PCB, two 4-channel level converters are utilized to connect the six lines with different voltages of the radio and joystick. Now the board needs 5V and 3.3V regulators, assuming 9V battery as the power supply.
+Amiga joysticks utilize 5V voltage, when DIY joysticks can use any voltage available. The XBee radio operates with 3.3V. Therefore, two 4-channel level converters are utilized in the PCB to connect the six lines with different voltages of the radio and joystick. For this the board needs 5V and 3.3V regulators when assuming 9V battery as the power supply. A power switch is of course useful..
 
 ![Sender PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-pcb-schema.png)
 
-A transmitter prototype is connected to retro Tac-2 joystick. A power switch is of course needed..
+A transmitter prototype is connected to retro Tac-2 joystick. 
 
 ![TAC-2 proto](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-tac-2.png)
 
@@ -38,7 +38,7 @@ A transmitter prototype is connected to retro Tac-2 joystick. A power switch is 
 
 The files for this design can be found in the directory [receiver](https://github.com/t33bu/wireless-amiga-joystick/tree/master/receiver).
 
-The following pin mappings are used to connect the XBee output pins into the Amiga 500 controller ports (CN1 or CN2). Note that some other Atari-type joysticks use slightly different pinout, e.g. pin 5 may be used for buttons.
+The following pin mappings are used to connect the XBee output pins into the Amiga 500 controller ports (CN1 or CN2). Note that other Atari-type joysticks may use slightly different pinout.
 
 ![Pin mappings](https://github.com/t33bu/wireless-amiga-joystick/blob/master/receiver/pin-mappings.png)
 
