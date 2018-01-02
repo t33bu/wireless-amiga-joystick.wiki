@@ -87,6 +87,31 @@ The images below show a working prototype. (Yes, it's rather ugly but actually f
 
 ![Analog DIY prototypes](https://github.com/t33bu/wireless-amiga-joystick/blob/master/analog-diy/analog-diy-proto.png)
 
+***
+
+## Luxus Extravaganza
+
+The files for this design can be found in the directory [luxus](https://github.com/t33bu/wireless-amiga-joystick/tree/master/luxus).
+
+So this model contains some extra features: autofire based on slide potentiometer and an OLED display to visualize the action! Hence the name ;-) Also see the [video](https://youtu.be/Dt1XCUXJHdM).
+
+![Luxus](https://github.com/t33bu/wireless-amiga-joystick/blob/master/luxus/luxus.png)
+
+Due to ready-made OLED display [drivers](https://github.com/wonho-maker/Adafruit_SH1106) and graphics [library](https://github.com/adafruit/Adafruit-GFX-Library), Arduino Pro mini (based on ATmega 328p) version 3.3V / 8MHz was selected as the MCU board. 
+
+The OLED display is based on SH1106 driver chip with five pins (DI, D0, RESET, DC and CS) and is simple to connect to any digital pins of the Arduino.
+
+Autofire is based on a slider potentiometer that can be connected to any analog pin in the Arduino board. The Arduino program enables _approximately_ 0-10 autofire rounds per second. 
+
+The illuminated button requires higher voltage to power up the led. In the design, a 9V battery is assumed as the power supply and connected directly to the led. The led voltage can be up to 12V, where the battery gives about 8.4V. The actual button voltage can be the anything, e.g. VCC 3.3V. 
+
+Otherwise, the joystick output pins and button pin are set by default in the high state through pull-up resistors. 
+
+![Luxus](https://github.com/t33bu/wireless-amiga-joystick/blob/master/luxus/luxus_schem.png)
+
+The Arduino program code should be fairly straightforward to use. It seems that the display driver consumes most of the Arduino Pro memory. 
+
+Autofire and button outputs are read by the program that controls the state of the XBee radio button pin. This way the different controls are connected to the same output pin. 
 
 ***
 
