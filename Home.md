@@ -121,4 +121,8 @@ The prototypes were tested indoors at a distance of ~5 meters. The image shows a
 
 ![Test data](https://github.com/t33bu/wireless-amiga-joystick/blob/master/testing/tac-2_testing.png)
 
-Of course, the low-power wireless communications in the ISM band (2.4GHz) are not perfect in the real world and suffer from interference and obstacles such as walls inside buildings. Anyway, Digi promises over a kilometer line-of-sight range for XBee S2C radios.. ;-)
+Low-power wireless communications in the ISM band (2.4GHz) are not perfect in the real world and suffer from interference and obstacles such as walls inside buildings. Anyway, Digi promises over a kilometer line-of-sight range for XBee S2C radios.. ;-)
+
+Autofire is quite handy for example in Xenon 2 Megablast ;-D 
+
+![Test data](https://github.com/t33bu/wireless-amiga-joystick/blob/master/testing/xenon2_autofire.png)
