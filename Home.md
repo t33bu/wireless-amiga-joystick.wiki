@@ -6,9 +6,8 @@ The original idea was to demonstrate a _simple_ design for wireless controller, 
 
 Now, it is only needed to connect the joystick connector (typically 9pin D-Sub) output pins as inputs for a transmitter radio. In the receiving side, just connect the corresponding radio output pins into the Amiga500 joystick port. So, this design is rather simple as no programming or microcontroller needed, just create the PCBs and [configure the radios](http://www.digi.com/blog/wp-content/uploads/2015/08/Screen-Shot-2015-08-21-at-9.29.24-AM.png) for line passing. 
 
-![2-button](https://github.com/t33bu/wireless-amiga-joystick/blob/master/testing/joystick_grey_2button.png)
-
 Wireless 2-button DIY joystick for Amiga, based on the transmitter design below. 
+![2-button](https://github.com/t33bu/wireless-amiga-joystick/blob/master/testing/joystick_grey_2button.png)
 
 ### About the designs
 
@@ -39,7 +38,6 @@ Amiga joysticks utilize 5V voltage, when DIY joysticks can use any voltage avail
 ![Sender PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-pcb-schema.png)
 
 A transmitter prototype is connected to retro Tac-2 joystick. In a battery operated device, a power switch is of course useful..
-
 ![TAC-2 proto](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-tac-2.png)
 
 ***
@@ -128,5 +126,4 @@ The prototypes were tested indoors at a distance of ~5 meters. The image shows a
 Low-power wireless communications in the ISM band (2.4GHz) are not perfect in the real world and suffer from interference and obstacles such as walls inside buildings. Anyway, Digi promises over a kilometer line-of-sight range for XBee S2C radios.. ;-)
 
 Autofire is quite handy for example in Xenon 2 Megablast ;-D 
-
 ![Test data](https://github.com/t33bu/wireless-amiga-joystick/blob/master/testing/xenon2_autofire.png)
