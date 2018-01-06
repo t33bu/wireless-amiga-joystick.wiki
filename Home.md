@@ -7,6 +7,7 @@ The original idea was to demonstrate a _simple_ design for wireless controller, 
 Now, it is only needed to connect the joystick connector (typically 9pin D-Sub) output pins as inputs for a transmitter radio. In the receiving side, just connect the corresponding radio output pins into the Amiga500 joystick port. So, this design is rather simple as no programming or microcontroller needed, just create the PCBs and [configure the radios](http://www.digi.com/blog/wp-content/uploads/2015/08/Screen-Shot-2015-08-21-at-9.29.24-AM.png) for line passing. 
 
 Wireless DIY joystick with two independent buttons for Amiga, based on the transmitter design below. 
+
 ![2-button](https://github.com/t33bu/wireless-amiga-joystick/blob/master/testing/joystick_grey_2button.png)
 
 ### About the designs
