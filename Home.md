@@ -38,6 +38,7 @@ Amiga joysticks utilize 5V voltage, when DIY joysticks can use any voltage avail
 ![Sender PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-pcb-schema.png)
 
 A transmitter prototype is connected to retro Tac-2 joystick. In a battery operated device, a power switch is of course useful..
+
 ![TAC-2 proto](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-tac-2.png)
 
 ***
