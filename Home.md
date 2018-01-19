@@ -95,9 +95,9 @@ The images below show a working prototype. (Yes, it's rather ugly but actually f
 
 ## Luxus Extravaganza
 
-The files for this design can be found in the directory [luxus](https://github.com/t33bu/wireless-amiga-joystick/tree/master/luxus).
+The files for this design can be found in the directory [luxus](https://github.com/t33bu/wireless-amiga-joystick/tree/master/luxus). Also see the [video](https://youtu.be/Dt1XCUXJHdM).
 
-So this model contains some extra features: autofire based on slide potentiometer and an OLED display to visualize the action! Hence the name ;-) Also see the [video](https://youtu.be/Dt1XCUXJHdM).
+So this model contains some extra features: autofire based on slide potentiometer and an OLED display to visualize the action! Hence the name ;-) 
 
 ![Luxus](https://github.com/t33bu/wireless-amiga-joystick/blob/master/luxus/luxus.png)
 
@@ -107,7 +107,7 @@ The OLED display is based on SH1106 driver chip with five pins (DI, D0, RESET, D
 
 Autofire is based on a slider potentiometer that can be connected to any analog pin in the Arduino board. The Arduino program enables _approximately_ 0-10 autofire rounds per second. 
 
-The illuminated button requires higher voltage to power up the led. In the design, a 9V battery is assumed as the power supply and connected directly to the led. The led voltage can be up to 12V, where the battery gives about 8.4V. The actual button voltage can be the anything, e.g. VCC 3.3V. 
+The illuminated button requires higher voltage to power up the led, up to 12V. In the design, a 9V battery is assumed as the power supply and connected directly to the led, which gives about 8.4V. The actual button voltage can be the anything, e.g. 3.3V as the VCC. 
 
 Otherwise, the joystick output pins and button pin are set by default in the high state through pull-up resistors. 
 
