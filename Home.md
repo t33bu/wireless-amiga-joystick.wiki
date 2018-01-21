@@ -30,25 +30,27 @@ _Please note_: As discussed in the Skrolli article, that the design does not wor
 
 ## Transmitter for Amiga controllers
 
-The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-amiga-joystick/tree/master/transmitter). 
+Transmitter prototype connected to retro Tac-2 joystick. 
+
+![TAC-2 proto](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-tac-2.png)
 
 The transmitter basically connects a joystick through male DB9 connector to the XBee radio. One pin mapping for Amiga computers is shown below, but the joystick lines can be generally connected to any XBee I/O pins. The joystick pinout may be slightly different for different retro computers.  
 
 ![Pin mapping](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/pin-mappings.png)
  
-Amiga joysticks utilize 5V voltage, when DIY joysticks can use any voltage available. The XBee radio operates with 3.3V. Therefore, two 4-channel level converters are utilized in the PCB to connect the six lines with different voltages of the radio and joystick. For this the board needs 5V and 3.3V regulators when assuming 9V battery as the power supply. 
+Amiga joysticks utilize 5V voltage, when DIY joysticks can use any voltage available. The XBee radio operates with 3.3V. Therefore, two 4-channel level converters are utilized in the PCB to connect the six lines with different voltages of the radio and joystick. For this the board needs 5V and 3.3V regulators when assuming 9V battery as the power supply. With a battery operated device, a power switch is of course useful..
 
 ![Sender PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-pcb-schema.png)
 
-A transmitter prototype is connected to retro Tac-2 joystick. In a battery operated device, a power switch is of course useful..
-
-![TAC-2 proto](https://github.com/t33bu/wireless-amiga-joystick/blob/master/transmitter/transmitter-tac-2.png)
+The files for this design can be found in this repository in the directory [transmitter](https://github.com/t33bu/wireless-amiga-joystick/tree/master/transmitter). 
 
 ***
 
 ## Receiver for Amiga 
 
-The files for this design can be found in the directory [receiver](https://github.com/t33bu/wireless-amiga-joystick/tree/master/receiver).
+Receiver attached to Amiga 500. 
+
+![Amiga receiver](https://github.com/t33bu/wireless-amiga-joystick/blob/master/receiver/receiver_proto.png)
 
 The following pin mappings are used to connect the XBee output pins into the Amiga 500 controller ports (CN1 or CN2). Note that other Atari-type joysticks may use slightly different pinout.
 
@@ -58,10 +60,7 @@ Female DB9 connector connects the board to the Amiga ports, which also provide p
 
 ![Receiver PCB](https://github.com/t33bu/wireless-amiga-joystick/blob/master/receiver/receiver-pcb-schema.png) 
 
-A receiver proto connected to Amiga 500. 
-
-![Amiga receiver](https://github.com/t33bu/wireless-amiga-joystick/blob/master/receiver/receiver_proto.png)
-
+The files for this design can be found in the directory [receiver](https://github.com/t33bu/wireless-amiga-joystick/tree/master/receiver).
 
 ***
 
@@ -97,9 +96,7 @@ The images below show a working prototype. (Yes, it's rather ugly but actually f
 
 ## Luxus Extravaganza
 
-The files for this design can be found in the directory [luxus](https://github.com/t33bu/wireless-amiga-joystick/tree/master/luxus). 
-
-So this model contains some extra features: autofire based on slide potentiometer and an OLED display to visualize the action! Hence the name ;-) 
+So, this model contains some extra features: autofire based on slide potentiometer and an OLED display to visualize the action! Hence the name ;-) 
 
 ![Luxus](https://github.com/t33bu/wireless-amiga-joystick/blob/master/luxus/luxus.png)
 
@@ -118,6 +115,8 @@ Otherwise, the joystick output pins and button pin are set by default in the hig
 The Arduino program code should be fairly straightforward to use. It seems that the display driver consumes most of the Arduino Pro memory. 
 
 Autofire and button outputs are read by the program that controls the state of the XBee radio button pin. This way the different controls are connected to the same output pin. 
+
+The files for this design can be found in the directory [luxus](https://github.com/t33bu/wireless-amiga-joystick/tree/master/luxus). 
 
 ***
 
