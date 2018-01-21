@@ -6,7 +6,7 @@ The original idea was to demonstrate a _simple_ design for wireless controller, 
 
 Now, it is only needed to connect the joystick connector (typically 9pin D-Sub) output pins as inputs for a transmitter radio. In the receiving side, just connect the corresponding radio output pins into the Amiga500 joystick port. So, this design is rather simple as no programming or microcontroller needed, just create the PCBs and [configure the radios](http://www.digi.com/blog/wp-content/uploads/2015/08/Screen-Shot-2015-08-21-at-9.29.24-AM.png) for line passing. Line passing with XBee radios has been used previously with DIY joysticks, but the magazine article shows how to use this feature easily with existing Amiga controllers, such as beloved TAC-2. 
 
-See the [video](https://youtu.be/Dt1XCUXJHdM)  of the latest model. 
+See the [video](https://youtu.be/Dt1XCUXJHdM)  of the latest model, which details are explained below. 
 
 Pictured is a wireless DIY joystick for Amiga with two independent buttons, based on the transmitter design below. 
 
