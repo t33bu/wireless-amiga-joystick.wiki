@@ -14,9 +14,9 @@ Pictured is a wireless DIY joystick for Amiga with two independent buttons, base
 
 ### About the designs
 
-The selected components used in the prototypes below are based on whatever suitable components the local electronics store has at stock and whatever default values the datasheets suggest. Thus the designs could be improved. 
+The selected components used in the prototypes below are based on whatever suitable components the local electronics store has in stock and whatever default values the datasheets suggest. Thus the designs could be improved. 
 
-The DB9 joystick connector pinout varies slightly between retro computers. For example the pin 5, unused with Amiga, is used as a button with Atari ST computers. 
+The DB9 joystick connector pinout varies slightly between retro computers. For example the pin 5, unused with Amiga, is used as a button with Atari ST. 
 
 Concerning the used level converters (5V <-> 3.3V) a simple transistor based [BOB-12009](https://www.sparkfun.com/products/12009) was selected that uses very little amount of power.  Of course, some other ICs for example in the 74-series are suitable as level converters, but require additional control lines and consume significantly more power (e.g. around 20mA). 
 
