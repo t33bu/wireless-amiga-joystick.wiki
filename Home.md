@@ -6,7 +6,9 @@ The original idea was to demonstrate a _simple_ design for wireless controller, 
 
 Now, it is only needed to connect the joystick connector (typically 9pin D-Sub) output pins as inputs for a transmitter radio. In the receiving side, just connect the corresponding radio output pins into the Amiga500 joystick port. So, this design is rather simple as no programming or microcontroller needed, just create the PCBs and [configure the radios](http://www.digi.com/blog/wp-content/uploads/2015/08/Screen-Shot-2015-08-21-at-9.29.24-AM.png) for line passing. Line passing with XBee radios has been used previously with DIY joysticks, but the magazine article shows how to use this feature easily with existing Amiga controllers, such as beloved TAC-2. 
 
-Wireless DIY joystick with two independent buttons for Amiga, based on the transmitter design below. 
+See the [video](https://youtu.be/Dt1XCUXJHdM)  of the latest model. 
+
+Pictured is a wireless DIY joystick for Amiga with two independent buttons, based on the transmitter design below. 
 
 ![2-button](https://github.com/t33bu/wireless-amiga-joystick/blob/master/testing/joystick_grey_2button.png)
 
@@ -95,7 +97,7 @@ The images below show a working prototype. (Yes, it's rather ugly but actually f
 
 ## Luxus Extravaganza
 
-The files for this design can be found in the directory [luxus](https://github.com/t33bu/wireless-amiga-joystick/tree/master/luxus). Also see the [video](https://youtu.be/Dt1XCUXJHdM).
+The files for this design can be found in the directory [luxus](https://github.com/t33bu/wireless-amiga-joystick/tree/master/luxus). 
 
 So this model contains some extra features: autofire based on slide potentiometer and an OLED display to visualize the action! Hence the name ;-) 
 
