@@ -66,8 +66,6 @@ The files for this design can be found in the directory [receiver](https://githu
 
 ## Analog DIY joystick
 
-The files for this design can be found in the directory [analog-diy](https://github.com/t33bu/wireless-amiga-joystick/tree/master/analog-diy).
-
 Ok.. so why stop with digital joysticks? Using a microcontroller (MCU) enables to use analog DIY joysticks with the good old Amiga 500 and provides a platform for additional features. More of that later..
 
 Analog joysticks output the angle of the stick with changing voltage along the x- and y-axes. For example, the maximum left angle corresponds to VCC and maximum right angle corresponds to ground. Often, analog joysticks contain potentiometers that can be used to modify the voltages, i.e. modify the joystick sensitivity. The job of the MCU is to sample the voltages of the x- and y-axis with AD converter (ADC) and convert the numbers representing voltages into digital signals _up, down, left, right_. Now, two ADC channels are needed, one for each axis. 
@@ -92,11 +90,13 @@ The images below show a working prototype. (Yes, it's rather ugly but actually f
 
 ![Analog DIY prototypes](https://github.com/t33bu/wireless-amiga-joystick/blob/master/analog-diy/analog-diy-proto.png)
 
+The files for this design can be found in the directory [analog-diy](https://github.com/t33bu/wireless-amiga-joystick/tree/master/analog-diy).
+
 ***
 
 ## Luxus Extravaganza
 
-So, this model contains some extra features: autofire based on slide potentiometer and an OLED display to visualize the action! Hence the name ;-) 
+So, this model contains some extra features: autofire based on slide potentiometer and an OLED display to visualize the action! Hence the name ;-) Also, see the [video](https://youtu.be/Dt1XCUXJHdM)
 
 ![Luxus](https://github.com/t33bu/wireless-amiga-joystick/blob/master/luxus/luxus.png)
 
